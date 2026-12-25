@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NeighborLend.Views.ToolDetailsPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF8FF">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Top Custom Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="16,12,16,12">
+            <Border.Shadow>
+                <Shadow Brush="Black" Opacity="0.05" Radius="8" Offset="0,2" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Button Grid.Column="0"
+                        Text="←"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        BackgroundColor="Transparent"
+                        TextColor="#131B2E"
+                        WidthRequest="44"
+                        HeightRequest="44"
+                        Padding="0"
+                        Clicked="OnBackClicked" />
+
+                <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                    <Border StrokeThickness="0"
+                            BackgroundColor="#F2F3FF"
+                            WidthRequest="32"
+                            HeightRequest="32"
+                            StrokeShape="RoundRectangle 8">
+                        <Image Source="app_logo.png"
+                               WidthRequest="22"
+                               HeightRequest="22"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+                    <Label Text="Tool Details"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="#131B2E"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Main Scrollable Details -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="0">
+                <!-- Large Tool Image with Badges -->
+                <Grid HeightRequest="260">
+                    <Image x:Name="ToolImage"
+                           Aspect="AspectFill"
+                           HorizontalOptions="Fill"
+                           VerticalOptions="Fill" />
+
+                    <!-- Top Floating Badges -->
+                    <HorizontalStackLayout HorizontalOptions="Start"
+                                           VerticalOptions="Start"
+                                           Margin="16"
+                                           Spacing="8">
+                        <Border StrokeThickness="0"
+                                BackgroundColor="#E6FFFFFF"
+                                Padding="10,4"
+                                StrokeShape="RoundRectangle 12">
+                            <Label x:Name="CategoryBadgeLabel"
+                                   FontSize="11"
+                                   FontAttributes="Bold"
+                                   TextColor="#131B2E"
+                                   TextTransform="Uppercase" />
+                        </Border>
+
+                        <Border x:Name="StatusBadgeBorder"
+                                StrokeThickness="0"
+                                BackgroundColor="#6CF8BB"
+                                Padding="10,4"
+                                StrokeShape="RoundRectangle 12">
+                            <Label x:Name="StatusBadgeLabel"
+                                   FontSize="11"
+                                   FontAttributes="Bold"
+                                   TextColor="#00714D" />
+                        </Border>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <!-- Information Section -->
+                <VerticalStackLayout Padding="20,18,20,30" Spacing="18">
+                    <!-- Title & Model -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label x:Name="ToolTitleLabel"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="#131B2E" />
+                        <Label x:Name="ToolModelLabel"
+                               FontSize="13"
+                               TextColor="#6D7A72" />
+                    </VerticalStackLayout>
+
+                    <!-- Owner Card -->
+                    <Border StrokeThickness="0"
+                            BackgroundColor="White"
+                            Padding="16"
+                            StrokeShape="RoundRectangle 14">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                        </Border.Shadow>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <HorizontalStackLayout Grid.Column="0" Spacing="12" VerticalOptions="Center">
+                                <Border StrokeThickness="0"
+                                        BackgroundColor="#006948"
+                                        WidthRequest="44"
+                                        HeightRequest="44"
+                                        StrokeShape="RoundRectangle 22">
+                                    <Label x:Name="OwnerInitialsLabel"
+                                           Text="NL"
+                                           TextColor="White"
+                                           FontAttributes="Bold"
+                                           FontSize="14"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Border>
+                                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                    <HorizontalStackLayout Spacing="4">
+                                        <Label x:Name="OwnerNameLabel"
+                                               FontSize="15"
+                                               FontAttributes="Bold"
+                                               TextColor="#131B2E" />
+                                        <Label Text="✓"
+                                               TextColor="#006948"
+                                               FontAttributes="Bold"
+                                               FontSize="14" />
+                                    </HorizontalStackLayout>
+                                    <Label Text="Verified Neighbor • 0.4 mi away"
+                                           FontSize="12"
+                                           TextColor="#6D7A72" />
+                                </VerticalStackLayout>
+                            </HorizontalStackLayout>
+
+                            <Button Grid.Column="1"
+                                    Text="💬 Message"
+                                    BackgroundColor="#F2F3FF"
+                                    TextColor="#006948"
+                                    FontAttributes="Bold"
+                                    FontSize="13"
+                                    CornerRadius="10"
+                                    HeightRequest="40"
+                                    Padding="14,0"
+                                    Clicked="OnMessageOwnerClicked" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Tool Overview -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="ⓘ Tool Overview"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#006948" />
+                        <Label x:Name="ToolDescriptionLabel"
+                               FontSize="14"
+                               TextColor="#3D4A42"
+                               LineHeight="1.4" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Sticky Bottom Bar -->
+        <Border Grid.Row="2"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="20,12,20,16">
+            <Border.Shadow>
+                <Shadow Brush="Black" Opacity="0.08" Radius="8" Offset="0,-2" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                    <Label Text="Lending Rate" FontSize="11" TextColor="#6D7A72" />
+                    <Label Text="Free / Community" FontSize="16" FontAttributes="Bold" TextColor="#006948" />
+                </VerticalStackLayout>
+
+                <Button x:Name="BorrowActionBtn"
+                        Grid.Column="1"
+                        Text="🔑 Borrow This Tool"
+                        BackgroundColor="#006948"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        CornerRadius="12"
+                        HeightRequest="48"
+                        Padding="20,0"
+                        Clicked="OnBorrowActionClicked" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>
+

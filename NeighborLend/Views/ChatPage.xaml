@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:NeighborLend.Models"
+             x:Class="NeighborLend.Views.ChatPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF8FF">
+
+    <Grid>
+        <!-- ======================================================== -->
+        <!-- VIEW 1: CHATROOMS / CONVERSATIONS LIST                   -->
+        <!-- ======================================================== -->
+        <Grid x:Name="ChatRoomsView" RowDefinitions="Auto,*" IsVisible="True">
+            <!-- Top Header -->
+            <Border Grid.Row="0"
+                    StrokeThickness="0"
+                    BackgroundColor="White"
+                    Padding="20,16,20,16">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.05" Radius="8" Offset="0,2" />
+                </Border.Shadow>
+                <Grid ColumnDefinitions="*,Auto">
+                    <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="Center">
+                        <Border StrokeThickness="0"
+                                BackgroundColor="#F2F3FF"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                StrokeShape="RoundRectangle 10">
+                            <Image Source="app_logo.png"
+                                   WidthRequest="28"
+                                   HeightRequest="28"
+                                   Aspect="AspectFit"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                            <Label Text="NeighborLend Tools"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#131B2E" />
+                            <Label Text="Messages &amp; Chatrooms"
+                                   FontSize="12"
+                                   TextColor="#3D4A42" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <Border Grid.Column="1"
+                            StrokeThickness="0"
+                            BackgroundColor="#EAEDFF"
+                            Padding="10,4"
+                            StrokeShape="RoundRectangle 12"
+                            VerticalOptions="Center">
+                        <Label x:Name="RoomsCountLabel"
+                               Text="0 Chats"
+                               FontSize="11"
+                               FontAttributes="Bold"
+                               TextColor="#006948" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Rooms Content Area -->
+            <Grid Grid.Row="1">
+                <!-- Empty State -->
+                <VerticalStackLayout x:Name="RoomsEmptyState"
+                                     IsVisible="False"
+                                     Spacing="12"
+                                     Padding="24,60"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center">
+                    <Label Text="💬" FontSize="48" HorizontalTextAlignment="Center" />
+                    <Label Text="No Conversations Yet"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#131B2E"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="When you message a tool owner, a private chatroom will be created exclusively for you and the owner."
+                           FontSize="13"
+                           TextColor="#6D7A72"
+                           HorizontalTextAlignment="Center"
+                           LineHeight="1.4" />
+                </VerticalStackLayout>
+
+                <!-- Rooms Scrollable List -->
+                <ScrollView x:Name="RoomsScrollView">
+                    <VerticalStackLayout x:Name="RoomsContainer"
+                                         Padding="16,16,16,24"
+                                         Spacing="12">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:ChatRoom">
+                                <Border StrokeThickness="0"
+                                        BackgroundColor="White"
+                                        Padding="14,12"
+                                        StrokeShape="RoundRectangle 14">
+                                    <Border.Shadow>
+                                        <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                                    </Border.Shadow>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnRoomCardTapped" CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <!-- Avatar -->
+                                        <Border Grid.Column="0"
+                                                StrokeThickness="0"
+                                                BackgroundColor="#EAEDFF"
+                                                WidthRequest="46"
+                                                HeightRequest="46"
+                                                StrokeShape="RoundRectangle 23"
+                                                VerticalOptions="Center">
+                                            <Label Text="{Binding DisplayInitials}"
+                                                   TextColor="#006948"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center" />
+                                        </Border>
+
+                                        <!-- Info Stack -->
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                            <Label Text="{Binding DisplayTitle}"
+                                                   FontSize="15"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#131B2E"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding DisplayToolSubtitle}"
+                                                   FontSize="11"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#006948"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding PreviewText}"
+                                                   FontSize="13"
+                                                   TextColor="#6D7A72"
+                                                   LineBreakMode="TailTruncation"
+                                                   MaxLines="1" />
+                                        </VerticalStackLayout>
+
+                                        <!-- Timestamp & Chevron -->
+                                        <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" HorizontalOptions="End" Spacing="4">
+                                            <Label Text="{Binding LastMessageTime}"
+                                                   FontSize="11"
+                                                   TextColor="#6D7A72" />
+                                            <Label Text="›"
+                                                   FontSize="20"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#BCCAC0"
+                                                   HorizontalOptions="End" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Grid>
+        </Grid>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 2: ACTIVE 1-ON-1 CHATROOM MESSAGES                  -->
+        <!-- ======================================================== -->
+        <Grid x:Name="ActiveRoomView" RowDefinitions="Auto,*,Auto" IsVisible="False">
+            <!-- Top Header with Back button -->
+            <Border Grid.Row="0"
+                    StrokeThickness="0"
+                    BackgroundColor="White"
+                    Padding="12,10,16,10">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.05" Radius="8" Offset="0,2" />
+                </Border.Shadow>
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <!-- Back Button to Rooms List -->
+                    <Button Grid.Column="0"
+                            Text="←"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            BackgroundColor="Transparent"
+                            TextColor="#131B2E"
+                            WidthRequest="40"
+                            HeightRequest="40"
+                            Padding="0"
+                            Clicked="OnBackToRoomsClicked" />
+
+                    <!-- Room Header Info -->
+                    <HorizontalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center" Margin="4,0,0,0">
+                        <Border StrokeThickness="0"
+                                BackgroundColor="#EAEDFF"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                StrokeShape="RoundRectangle 20">
+                            <Label x:Name="ActiveRoomInitialsLabel"
+                                   Text="NL"
+                                   TextColor="#006948"
+                                   FontAttributes="Bold"
+                                   FontSize="14"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+
+                        <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                            <Label x:Name="ActiveRoomTitleLabel"
+                                   Text="Tool Owner"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="#131B2E"
+                                   LineBreakMode="TailTruncation" />
+                            <Label x:Name="ActiveRoomToolLabel"
+                                   Text="Tool Discussion"
+                                   FontSize="11"
+                                   FontAttributes="Bold"
+                                   TextColor="#006948"
+                                   LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Message Stream -->
+            <ScrollView x:Name="ChatScrollView" Grid.Row="1">
+                <VerticalStackLayout Padding="16,14,16,14" Spacing="14">
+                    <!-- Empty Messages in this room state -->
+                    <VerticalStackLayout x:Name="EmptyRoomMessagesState"
+                                         IsVisible="False"
+                                         Spacing="8"
+                                         Padding="20,40"
+                                         HorizontalOptions="Center">
+                        <Label Text="💬" FontSize="36" HorizontalTextAlignment="Center" />
+                        <Label Text="Private Chatroom"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#131B2E"
+                               HorizontalTextAlignment="Center" />
+                        <Label Text="Send a message below to coordinate tool pickup with the owner."
+                               FontSize="12"
+                               TextColor="#6D7A72"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <!-- Day Divider -->
+                    <Border x:Name="DayDividerBorder"
+                            StrokeThickness="0"
+                            BackgroundColor="#EAEDFF"
+                            Padding="12,4"
+                            HorizontalOptions="Center"
+                            StrokeShape="RoundRectangle 12"
+                            IsVisible="False">
+                        <Label Text="Today" FontSize="11" TextColor="#6D7A72" />
+                    </Border>
+
+                    <!-- Messages Container -->
+                    <VerticalStackLayout x:Name="MessagesContainer" Spacing="12">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:ChatMessage">
+                                <Grid HorizontalOptions="{Binding HorizontalLayoutAlignment}" Margin="0,2">
+                                    <HorizontalStackLayout Spacing="8" IsVisible="{Binding IsNotFromMe}">
+                                        <Border StrokeThickness="0"
+                                                BackgroundColor="#E2E7FF"
+                                                WidthRequest="32"
+                                                HeightRequest="32"
+                                                VerticalOptions="End"
+                                                StrokeShape="RoundRectangle 16">
+                                            <Label Text="{Binding Initials}"
+                                                   FontSize="11"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#3D4A42"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center" />
+                                        </Border>
+                                        <Border StrokeThickness="0"
+                                                BackgroundColor="{Binding BubbleBgColor}"
+                                                Padding="14,10"
+                                                MaximumWidthRequest="270"
+                                                StrokeShape="RoundRectangle 16">
+                                            <VerticalStackLayout Spacing="4">
+                                                <Label Text="{Binding Text}"
+                                                       TextColor="{Binding BubbleTextColor}"
+                                                       FontSize="14"
+                                                       LineHeight="1.3" />
+                                                <Label Text="{Binding Time}"
+                                                       FontSize="10"
+                                                       TextColor="#6D7A72"
+                                                       HorizontalTextAlignment="End" />
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </HorizontalStackLayout>
+
+                                    <Border StrokeThickness="0"
+                                            BackgroundColor="{Binding BubbleBgColor}"
+                                            Padding="14,10"
+                                            MaximumWidthRequest="270"
+                                            StrokeShape="RoundRectangle 16"
+                                            IsVisible="{Binding IsFromMe}">
+                                        <VerticalStackLayout Spacing="4">
+                                            <Label Text="{Binding Text}"
+                                                   TextColor="{Binding BubbleTextColor}"
+                                                   FontSize="14"
+                                                   LineHeight="1.3" />
+                                            <HorizontalStackLayout HorizontalOptions="End" Spacing="4">
+                                                <Label Text="{Binding Time}"
+                                                       FontSize="10"
+                                                       TextColor="#D0F0E0" />
+                                                <Label Text="✓✓"
+                                                       FontSize="10"
+                                                       TextColor="#85F8C4" />
+                                            </HorizontalStackLayout>
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!-- Bottom Input Dock -->
+            <Border Grid.Row="2"
+                    StrokeThickness="0"
+                    BackgroundColor="White"
+                    Padding="16,10,16,16">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.08" Radius="8" Offset="0,-2" />
+                </Border.Shadow>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                    <Button Grid.Column="0"
+                            Text="＋"
+                            BackgroundColor="#EAEDFF"
+                            TextColor="#006948"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            CornerRadius="22"
+                            WidthRequest="44"
+                            HeightRequest="44"
+                            Padding="0"
+                            Clicked="OnAttachmentClicked" />
+
+                    <Border Grid.Column="1"
+                            Stroke="#BCCAC0"
+                            StrokeThickness="1"
+                            BackgroundColor="#F2F3FF"
+                            Padding="14,0"
+                            StrokeShape="RoundRectangle 22"
+                            HeightRequest="44">
+                        <Entry x:Name="ChatInputEntry"
+                               Placeholder="Type a message..."
+                               PlaceholderColor="#6D7A72"
+                               TextColor="#131B2E"
+                               FontSize="14"
+                               VerticalOptions="Center"
+                               Completed="OnSendClicked" />
+                    </Border>
+
+                    <Button Grid.Column="2"
+                            Text="➤"
+                            BackgroundColor="#006948"
+                            TextColor="White"
+                            FontSize="16"
+                            CornerRadius="22"
+                            WidthRequest="44"
+                            HeightRequest="44"
+                            Padding="0"
+                            Clicked="OnSendClicked" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

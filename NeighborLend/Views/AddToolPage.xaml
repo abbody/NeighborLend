@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NeighborLend.Views.AddToolPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF8FF">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Top Custom Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="16,12,16,12">
+            <Border.Shadow>
+                <Shadow Brush="Black" Opacity="0.05" Radius="8" Offset="0,2" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Button Grid.Column="0"
+                        Text="←"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        BackgroundColor="Transparent"
+                        TextColor="#131B2E"
+                        WidthRequest="44"
+                        HeightRequest="44"
+                        Padding="0"
+                        Clicked="OnBackClicked" />
+
+                <Label Grid.Column="1"
+                       Text="Add New Tool"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#131B2E"
+                       VerticalOptions="Center"
+                       Margin="10,0,0,0" />
+
+                <Border Grid.Column="2"
+                        StrokeThickness="0"
+                        BackgroundColor="#006948"
+                        WidthRequest="36"
+                        HeightRequest="36"
+                        StrokeShape="RoundRectangle 18"
+                        VerticalOptions="Center">
+                    <Label Text="AM"
+                           TextColor="White"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Main Form Area -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,16,20,30" Spacing="20">
+
+                <!-- Photo Upload Dropzone Area -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 16">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Tool Photo *" FontSize="14" FontAttributes="Bold" TextColor="#131B2E" />
+
+                        <Border Stroke="#BCCAC0"
+                                StrokeThickness="1"
+                                BackgroundColor="#F2F3FF"
+                                Padding="16"
+                                HeightRequest="200"
+                                StrokeShape="RoundRectangle 14">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSelectPhotoTapped" />
+                            </Border.GestureRecognizers>
+                            <Grid>
+                                <!-- Photo Prompt View -->
+                                <VerticalStackLayout x:Name="PhotoPromptContainer"
+                                                     VerticalOptions="Center"
+                                                     HorizontalOptions="Center"
+                                                     Spacing="8">
+                                    <Label Text="📷" FontSize="36" HorizontalTextAlignment="Center" />
+                                    <Label Text="Upload Tool Photo"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="#131B2E"
+                                           HorizontalTextAlignment="Center" />
+                                    <Label Text="Add a clear picture so neighbors can recognize the model"
+                                           FontSize="12"
+                                           TextColor="#6D7A72"
+                                           HorizontalTextAlignment="Center" />
+                                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0,4,0,0">
+                                        <Button Text="Choose from Gallery"
+                                                BackgroundColor="#006948"
+                                                TextColor="White"
+                                                FontSize="12"
+                                                FontAttributes="Bold"
+                                                CornerRadius="16"
+                                                HeightRequest="36"
+                                                Padding="14,0"
+                                                Clicked="OnSelectPhotoClicked" />
+                                        <Button Text="📷 Camera"
+                                                BackgroundColor="#EAEDFF"
+                                                TextColor="#006948"
+                                                FontSize="12"
+                                                FontAttributes="Bold"
+                                                CornerRadius="16"
+                                                HeightRequest="36"
+                                                Padding="14,0"
+                                                Clicked="OnTakePhotoClicked" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <!-- Photo Preview Container -->
+                                <Grid x:Name="PhotoPreviewContainer" IsVisible="False">
+                                    <Image x:Name="PhotoPreviewImage"
+                                           Aspect="AspectFill"
+                                           HorizontalOptions="Fill"
+                                           VerticalOptions="Fill" />
+                                    <Button Text="📷 Change Photo"
+                                            BackgroundColor="#CC000000"
+                                            TextColor="White"
+                                            FontSize="12"
+                                            FontAttributes="Bold"
+                                            CornerRadius="14"
+                                            HeightRequest="34"
+                                            Padding="12,0"
+                                            HorizontalOptions="End"
+                                            VerticalOptions="End"
+                                            Margin="8"
+                                            Clicked="OnSelectPhotoClicked" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Initial Availability Selector -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 16">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Initial Status *" FontSize="14" FontAttributes="Bold" TextColor="#131B2E" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <Button x:Name="StatusAvailableBtn"
+                                    Grid.Column="0"
+                                    Text="• Available"
+                                    BackgroundColor="#6CF8BB"
+                                    TextColor="#00714D"
+                                    FontAttributes="Bold"
+                                    FontSize="13"
+                                    CornerRadius="20"
+                                    HeightRequest="44"
+                                    Clicked="OnStatusAvailableClicked" />
+
+                            <Button x:Name="StatusBorrowedBtn"
+                                    Grid.Column="1"
+                                    Text="• Borrowed"
+                                    BackgroundColor="#EAEDFF"
+                                    TextColor="#3D4A42"
+                                    FontAttributes="Bold"
+                                    FontSize="13"
+                                    CornerRadius="20"
+                                    HeightRequest="44"
+                                    Clicked="OnStatusBorrowedClicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Equipment Specifications Card -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 16">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="🔧 Equipment Details" FontSize="16" FontAttributes="Bold" TextColor="#006948" />
+
+                        <!-- Tool Name -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Tool Name &amp; Model *" FontSize="13" FontAttributes="Bold" TextColor="#131B2E" />
+                            <Border Stroke="#BCCAC0"
+                                    StrokeThickness="1"
+                                    BackgroundColor="#F2F3FF"
+                                    Padding="12,0"
+                                    StrokeShape="RoundRectangle 12"
+                                    HeightRequest="48">
+                                <Entry x:Name="ToolNameEntry"
+                                       Placeholder="e.g. Milwaukee M18 Fuel 1/2-in Hammer Drill"
+                                       PlaceholderColor="#6D7A72"
+                                       TextColor="#131B2E"
+                                       FontSize="14"
+                                       VerticalOptions="Center" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Category Picker -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Category *" FontSize="13" FontAttributes="Bold" TextColor="#131B2E" />
+                            <Border Stroke="#BCCAC0"
+                                    StrokeThickness="1"
+                                    BackgroundColor="#F2F3FF"
+                                    Padding="12,0"
+                                    StrokeShape="RoundRectangle 12"
+                                    HeightRequest="48">
+                                <Picker x:Name="CategoryPicker"
+                                        Title="Select a Category"
+                                        TextColor="#131B2E"
+                                        TitleColor="#6D7A72"
+                                        FontSize="14"
+                                        VerticalOptions="Center">
+                                    <Picker.ItemsSource>
+                                        <x:Array Type="{x:Type x:String}">
+                                            <x:String>Power Tools &amp; Drilling</x:String>
+                                            <x:String>Woodworking &amp; Saws</x:String>
+                                            <x:String>Yard, Lawn &amp; Garden</x:String>
+                                            <x:String>Hand Tools &amp; Mechanics</x:String>
+                                            <x:String>Measurement &amp; Levels</x:String>
+                                            <x:String>Pressure Washers &amp; Vacuums</x:String>
+                                            <x:String>Painting &amp; Decorating</x:String>
+                                            <x:String>Ladders &amp; Access</x:String>
+                                            <x:String>Plumbing Tools</x:String>
+                                            <x:String>Electrical &amp; Testing</x:String>
+                                            <x:String>Moving &amp; Lifting</x:String>
+                                            <x:String>Specialty Cleaning</x:String>                                            
+                                        </x:Array>
+                                    </Picker.ItemsSource>
+                                </Picker>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Description & Inclusions -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Description &amp; Inclusions" FontSize="13" FontAttributes="Bold" TextColor="#131B2E" />
+                            <Border Stroke="#BCCAC0"
+                                    StrokeThickness="1"
+                                    BackgroundColor="#F2F3FF"
+                                    Padding="12,8"
+                                    StrokeShape="RoundRectangle 12"
+                                    HeightRequest="110">
+                                <Editor x:Name="ToolDescriptionEditor"
+                                        Placeholder="Describe condition, included batteries, chuck key, spare bits, or case..."
+                                        PlaceholderColor="#6D7A72"
+                                        TextColor="#131B2E"
+                                        FontSize="14" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Actions -->
+                <VerticalStackLayout Spacing="10" Margin="0,10,0,0">
+                    <Button Text="+ List Tool for Lending"
+                            BackgroundColor="#006948"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            CornerRadius="12"
+                            HeightRequest="52"
+                            Clicked="OnSubmitToolClicked" />
+
+                    <Button Text="Cancel"
+                            BackgroundColor="Transparent"
+                            TextColor="#6D7A72"
+                            FontSize="14"
+                            HeightRequest="42"
+                            Clicked="OnBackClicked" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
+

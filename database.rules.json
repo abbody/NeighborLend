@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "NeighborLend": {
+      ".read": true,
+      ".write": true,
+      "Users": {
+        ".indexOn": ["Email"]
+      },
+      "Tools": {
+        ".indexOn": ["CategoryKey", "OwnerId", "IsAvailable", "CreatedAt"]
+      },
+      "ChatRooms": {
+        ".indexOn": ["LastTimestamp", "ToolId", "Participant1Id", "Participant2Id"]
+      },
+      "ChatMessages": {
+        ".indexOn": ["Timestamp", "RoomId", "SenderId"]
+      },
+      "BorrowRecords": {
+        ".indexOn": ["ToolId", "BorrowerId"]
+      }
+    }
+  }
+}

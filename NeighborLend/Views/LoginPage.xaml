@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NeighborLend.Views.LoginPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20,24,30" Spacing="20">
+
+            <!-- Top Header with About Button -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+                <Button Grid.Column="1"
+                        Text="ⓘ About"
+                        BackgroundColor="#F2F3FF"
+                        TextColor="#006948"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        CornerRadius="16"
+                        HeightRequest="36"
+                        Padding="14,0"
+                        Clicked="OnAboutClicked" />
+            </Grid>
+
+            <!-- Brand Header -->
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center" Margin="0,10,0,10">
+                <!-- Logo Box with Glow -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="#F2F3FF"
+                        WidthRequest="72"
+                        HeightRequest="72"
+                        StrokeShape="RoundRectangle 20"
+                        HorizontalOptions="Center">
+                    <Border.Shadow>
+                        <Shadow Brush="#006948" Opacity="0.18" Radius="14" Offset="0,4" />
+                    </Border.Shadow>
+                    <Image Source="app_logo.png"
+                           WidthRequest="50"
+                           HeightRequest="50"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+
+                <Label Text="Welcome to NeighborLend"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#131B2E"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,8,0,0" />
+
+                <Label Text="Borrow &amp; share community tools with neighbors"
+                       FontSize="13"
+                       TextColor="#3D4A42"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <!-- Tab Switcher: Log In / Register -->
+            <Border StrokeThickness="0"
+                    BackgroundColor="#F2F3FF"
+                    Padding="4"
+                    StrokeShape="RoundRectangle 14">
+                <Grid ColumnDefinitions="*,*">
+                    <Button x:Name="LoginTabBtn"
+                            Grid.Column="0"
+                            Text="Log In"
+                            BackgroundColor="#006948"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="42"
+                            Clicked="OnLoginTabClicked" />
+
+                    <Button x:Name="RegisterTabBtn"
+                            Grid.Column="1"
+                            Text="Register"
+                            BackgroundColor="Transparent"
+                            TextColor="#3D4A42"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="42"
+                            Clicked="OnRegisterTabClicked" />
+                </Grid>
+            </Border>
+
+            <!-- Form Container -->
+            <VerticalStackLayout Spacing="16" Margin="0,6,0,0">
+                <!-- Full Name Field (Register only) -->
+                <VerticalStackLayout x:Name="FullNameContainer" IsVisible="False" Spacing="6">
+                    <Label Text="Full Name" FontSize="13" FontAttributes="Bold" TextColor="#131B2E" />
+                    <Border Stroke="#BCCAC0"
+                            StrokeThickness="1"
+                            BackgroundColor="#F2F3FF"
+                            Padding="12,0"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="50">
+                        <Entry x:Name="FullNameEntry"
+                               Placeholder="Alex Morgan"
+                               PlaceholderColor="#6D7A72"
+                               TextColor="#131B2E"
+                               FontSize="14"
+                               VerticalOptions="Center" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Email Field -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Email" FontSize="13" FontAttributes="Bold" TextColor="#131B2E" />
+                    <Border Stroke="#BCCAC0"
+                            StrokeThickness="1"
+                            BackgroundColor="#F2F3FF"
+                            Padding="12,0"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="50">
+                        <Entry x:Name="EmailEntry"
+                               Placeholder="name@neighborhood.org"
+                               PlaceholderColor="#6D7A72"
+                               TextColor="#131B2E"
+                               Keyboard="Email"
+                               FontSize="14"
+                               VerticalOptions="Center" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Password Field -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Password" FontSize="13" FontAttributes="Bold" TextColor="#131B2E" />
+                    <Border Stroke="#BCCAC0"
+                            StrokeThickness="1"
+                            BackgroundColor="#F2F3FF"
+                            Padding="12,0"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="50">
+                        <Entry x:Name="PasswordEntry"
+                               Placeholder="Enter your password"
+                               PlaceholderColor="#6D7A72"
+                               IsPassword="True"
+                               TextColor="#131B2E"
+                               FontSize="14"
+                               VerticalOptions="Center" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Submit Button -->
+                <Button x:Name="SubmitBtn"
+                        Text="Sign In"
+                        BackgroundColor="#006948"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        CornerRadius="12"
+                        HeightRequest="52"
+                        Margin="0,8,0,0"
+                        Clicked="OnSubmitClicked" />
+
+                <!-- Footer Prompt & Switch Mode -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="6" Margin="0,12,0,0">
+                    <Label x:Name="FooterPromptLabel"
+                           Text="Don't have an account?"
+                           FontSize="13"
+                           TextColor="#6D7A72"
+                           VerticalOptions="Center" />
+                    <Label x:Name="SwitchModeLabel"
+                           Text="Register"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="#006948"
+                           VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSwitchModeTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+

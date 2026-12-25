@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NeighborLend.Views.AboutPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF8FF">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Top Custom Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="16,12,16,12">
+            <Border.Shadow>
+                <Shadow Brush="Black" Opacity="0.05" Radius="8" Offset="0,2" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Button Grid.Column="0"
+                        Text="←"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        BackgroundColor="Transparent"
+                        TextColor="#006948"
+                        WidthRequest="44"
+                        HeightRequest="44"
+                        Padding="0"
+                        Clicked="OnBackClicked" />
+
+                <Label Grid.Column="1"
+                       Text="About NeighborLend"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#131B2E"
+                       VerticalOptions="Center"
+                       Margin="10,0,0,0" />
+
+                <Border Grid.Column="2"
+                        StrokeThickness="0"
+                        BackgroundColor="#006948"
+                        WidthRequest="36"
+                        HeightRequest="36"
+                        StrokeShape="RoundRectangle 18"
+                        VerticalOptions="Center">
+                    <Label Text="AM"
+                           TextColor="White"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Main Scrollable Body -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,16,20,30" Spacing="20">
+
+                <!-- Brand Hero -->
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="12" Margin="0,10,0,10">
+                    <Border StrokeThickness="0"
+                            BackgroundColor="White"
+                            WidthRequest="80"
+                            HeightRequest="80"
+                            StrokeShape="RoundRectangle 20"
+                            HorizontalOptions="Center">
+                        <Border.Shadow>
+                            <Shadow Brush="#6CF8BB" Opacity="0.4" Radius="16" Offset="0,4" />
+                        </Border.Shadow>
+                        <Image Source="app_logo.png"
+                               WidthRequest="56"
+                               HeightRequest="56"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+
+                    <Label Text="NeighborLend"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#131B2E"
+                           HorizontalTextAlignment="Center" />
+
+                    <!-- Version Pill -->
+                    <Border StrokeThickness="0"
+                            BackgroundColor="#EAEDFF"
+                            Padding="12,4"
+                            HorizontalOptions="Center"
+                            StrokeShape="RoundRectangle 14">
+                        <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                            <BoxView WidthRequest="8" HeightRequest="8" CornerRadius="4" Color="#006948" VerticalOptions="Center" />
+                            <Label Text="Version 1.0"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="#006948" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- About Application Description Card -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="18"
+                        StrokeShape="RoundRectangle 16">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="About the App"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#006948" />
+                        <Label Text="NeighborLend is a community peer-to-peer platform designed to connect neighbors to share, borrow, and lend tools and equipment safely and easily. Cut down on consumer waste, reduce household clutter, and empower your neighborhood with shared resources."
+                               FontSize="14"
+                               TextColor="#3D4A42"
+                               LineHeight="1.4" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Developer Details Card -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="18"
+                        StrokeShape="RoundRectangle 16">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Developer Details"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#006948" />
+
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                            <Label Grid.Column="0" Text="Developer" FontSize="13" TextColor="#6D7A72" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="Abdullah" FontSize="14" FontAttributes="Bold" TextColor="#131B2E" VerticalOptions="Center" />
+                        </Grid>
+
+                        <BoxView HeightRequest="1" Color="#EAEDFF" />
+
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                            <Label Grid.Column="0" Text="Support Email" FontSize="13" TextColor="#6D7A72" VerticalOptions="Center" />
+                            <Label Grid.Column="1"
+                                   Text="Abdullah@neighborlend.my"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#006948"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
+

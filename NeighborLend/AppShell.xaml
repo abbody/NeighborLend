@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="NeighborLend.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:NeighborLend.Views"
+    Title="NeighborLend">
+
+    <!-- Splash Screen (Initial Entry) -->
+    <ShellContent
+        Route="splash"
+        ContentTemplate="{DataTemplate views:SplashPage}"
+        Shell.FlyoutItemIsVisible="False"
+        Shell.TabBarIsVisible="False" />
+
+    <!-- Login & Register Screen -->
+    <ShellContent
+        Route="login"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Shell.FlyoutItemIsVisible="False"
+        Shell.TabBarIsVisible="False" />
+
+    <!-- Main App Bottom TabBar -->
+    <TabBar Route="main">
+        <Tab Title="Home" Route="home">
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+        </Tab>
+        <Tab Title="Browse" Route="browse">
+            <ShellContent ContentTemplate="{DataTemplate views:BrowsePage}" />
+        </Tab>
+        <Tab Title="Chat" Route="chat">
+            <ShellContent ContentTemplate="{DataTemplate views:ChatPage}" />
+        </Tab>
+        <Tab Title="Profile" Route="profile">
+            <ShellContent ContentTemplate="{DataTemplate views:ProfilePage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>

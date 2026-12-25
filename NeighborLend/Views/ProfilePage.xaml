@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:NeighborLend.Models"
+             x:Class="NeighborLend.Views.ProfilePage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF8FF">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Top Custom Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="20,16,20,16">
+            <Border.Shadow>
+                <Shadow Brush="Black" Opacity="0.05" Radius="8" Offset="0,2" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*,Auto">
+                <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="Center">
+                    <Border StrokeThickness="0"
+                            BackgroundColor="#F2F3FF"
+                            WidthRequest="40"
+                            HeightRequest="40"
+                            StrokeShape="RoundRectangle 10">
+                        <Image Source="app_logo.png"
+                               WidthRequest="28"
+                               HeightRequest="28"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                        <Label Text="NeighborLend"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#131B2E" />
+                        <Label Text="Profile"
+                               FontSize="12"
+                               TextColor="#3D4A42" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <Button Grid.Column="1"
+                        Text="ⓘ About"
+                        BackgroundColor="#F2F3FF"
+                        TextColor="#006948"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        CornerRadius="14"
+                        HeightRequest="34"
+                        Padding="12,0"
+                        Clicked="OnAboutClicked" />
+            </Grid>
+        </Border>
+
+        <!-- Main Scrollable Body -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,16,16,24" Spacing="18">
+
+                <!-- Profile Steward Banner Card -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 16">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="14">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <!-- Avatar AM -->
+                            <Border Grid.Column="0"
+                                    StrokeThickness="0"
+                                    BackgroundColor="#EAEDFF"
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    StrokeShape="RoundRectangle 25">
+                                <Label x:Name="ProfileInitialsLabel"
+                                       Text="ME"
+                                       TextColor="#006948"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                <HorizontalStackLayout Spacing="6">
+                                    <Label x:Name="ProfileNameLabel"
+                                           Text="Member"
+                                           FontSize="17"
+                                           FontAttributes="Bold"
+                                           TextColor="#131B2E" />
+                                    <Label Text="✓"
+                                           TextColor="#006948"
+                                           FontAttributes="Bold"
+                                           FontSize="15" />
+                                </HorizontalStackLayout>
+                                <Label x:Name="ProfileSubtitleLabel"
+                                       Text="Neighborhood Equipment Steward • 0 Tools Shared"
+                                       FontSize="12"
+                                       TextColor="#6D7A72" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Add a Tool Button -->
+                        <Button Text="+ Add a Tool"
+                                BackgroundColor="#006948"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                CornerRadius="10"
+                                HeightRequest="44"
+                                Clicked="OnAddToolClicked" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Section: My Equipment -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0"
+                           Text="My Equipment"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#131B2E"
+                           VerticalOptions="Center" />
+                </Grid>
+
+                <!-- My Tools List -->
+                <VerticalStackLayout x:Name="MyToolsList" Spacing="12">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:ToolItem">
+                            <Border StrokeThickness="0"
+                                    BackgroundColor="White"
+                                    Padding="14"
+                                    StrokeShape="RoundRectangle 16">
+                                <Border.Shadow>
+                                    <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                                </Border.Shadow>
+                                <Grid ColumnDefinitions="80,*" ColumnSpacing="12">
+                                    <!-- Tool Thumbnail -->
+                                    <Border Grid.Column="0"
+                                            StrokeThickness="0"
+                                            BackgroundColor="#F2F3FF"
+                                            HeightRequest="80"
+                                            WidthRequest="80"
+                                            StrokeShape="RoundRectangle 12">
+                                        <Image Source="{Binding DisplayImage}"
+                                               Aspect="AspectFill"
+                                               WidthRequest="80"
+                                               HeightRequest="80" />
+                                    </Border>
+
+                                    <!-- Details -->
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                        <Label Text="{Binding Title}"
+                                               FontSize="15"
+                                               FontAttributes="Bold"
+                                               TextColor="#131B2E"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="1" />
+
+                                        <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                                            <!-- Status Pill -->
+                                            <Border Grid.Column="0"
+                                                    StrokeThickness="0"
+                                                    BackgroundColor="{Binding StatusBgColor}"
+                                                    Padding="8,3"
+                                                    HorizontalOptions="Start"
+                                                    StrokeShape="RoundRectangle 10">
+                                                <Label Text="{Binding StatusText}"
+                                                       FontSize="11"
+                                                       FontAttributes="Bold"
+                                                       TextColor="{Binding StatusTextColor}" />
+                                            </Border>
+
+                                            <!-- Edit Button -->
+                                            <Button Grid.Column="1"
+                                                    Text="✏ Edit"
+                                                    BackgroundColor="#F2F3FF"
+                                                    TextColor="#006948"
+                                                    FontSize="12"
+                                                    FontAttributes="Bold"
+                                                    CornerRadius="8"
+                                                    HeightRequest="32"
+                                                    Padding="12,0"
+                                                    Clicked="OnEditToolClicked"
+                                                    CommandParameter="{Binding .}" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <!-- Empty State when no tools listed -->
+                <VerticalStackLayout x:Name="ProfileEmptyState"
+                                     IsVisible="False"
+                                     Spacing="10"
+                                     Padding="16,30"
+                                     HorizontalOptions="Center">
+                    <Label Text="📦" FontSize="36" HorizontalTextAlignment="Center" />
+                    <Label Text="No equipment listed yet"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#131B2E"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="Tap '+ Add a Tool' above to start sharing equipment with your neighbors."
+                           FontSize="13"
+                           TextColor="#6D7A72"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <!-- Account & Settings Card -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 16">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Account Settings" FontSize="15" FontAttributes="Bold" TextColor="#131B2E" />
+
+
+                        <Button Text="🚪 Sign Out"
+                                BackgroundColor="#FFDAD6"
+                                TextColor="#BA1A1A"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                CornerRadius="8"
+                                HeightRequest="44"
+                                HorizontalOptions="Fill"
+                                Clicked="OnSignOutClicked" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
+

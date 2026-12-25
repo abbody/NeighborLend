@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:NeighborLend.Models"
+             x:Class="NeighborLend.Views.BrowsePage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF8FF">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Top Custom Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="20,16,20,16">
+            <Border.Shadow>
+                <Shadow Brush="Black" Opacity="0.05" Radius="8" Offset="0,2" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*,Auto">
+                <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="Center">
+                    <Border StrokeThickness="0"
+                            BackgroundColor="#F2F3FF"
+                            WidthRequest="40"
+                            HeightRequest="40"
+                            StrokeShape="RoundRectangle 10">
+                        <Image Source="app_logo.png"
+                               WidthRequest="28"
+                               HeightRequest="28"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                        <Label Text="NeighborLend Tools"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#131B2E" />
+                        <Label Text="Browse"
+                               FontSize="12"
+                               TextColor="#3D4A42" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <Border Grid.Column="1"
+                        StrokeThickness="0"
+                        BackgroundColor="#006948"
+                        WidthRequest="36"
+                        HeightRequest="36"
+                        StrokeShape="RoundRectangle 18"
+                        VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnProfileTapped" />
+                    </Border.GestureRecognizers>
+                    <Label Text="AM"
+                           TextColor="White"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Main Body Area -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,16,16,24" Spacing="16">
+
+                <!-- Search Input Bar -->
+                <Border Stroke="#BCCAC0"
+                        StrokeThickness="1"
+                        BackgroundColor="White"
+                        Padding="14,0"
+                        StrokeShape="RoundRectangle 12"
+                        HeightRequest="48">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Label Grid.Column="0"
+                               Text="🔍"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               Margin="0,0,8,0" />
+                        <Entry x:Name="SearchEntry"
+                               Grid.Column="1"
+                               Placeholder="Search tools, hardware, lawn gear..."
+                               PlaceholderColor="#6D7A72"
+                               TextColor="#131B2E"
+                               FontSize="14"
+                               VerticalOptions="Center"
+                               TextChanged="OnSearchTextChanged" />
+                        <Button x:Name="ClearSearchBtn"
+                                Grid.Column="2"
+                                Text="✕"
+                                BackgroundColor="Transparent"
+                                TextColor="#6D7A72"
+                                WidthRequest="36"
+                                HeightRequest="36"
+                                IsVisible="False"
+                                Clicked="OnClearSearchClicked" />
+                    </Grid>
+                </Border>
+
+                <!-- Category Pills (Horizontal Scroll) -->
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                    <HorizontalStackLayout x:Name="CategoryPillsContainer" Spacing="8">
+                        <Button Text="All"
+                                BackgroundColor="#006948"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="16,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="all" />
+
+                        <Button Text="Power Tools &amp; Drilling"
+                                BackgroundColor="White"
+                                TextColor="#3D4A42"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="power" />
+
+                        <Button Text="Woodworking &amp; Saws"
+                                BackgroundColor="White"
+                                TextColor="#3D4A42"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="wood" />
+
+                        <Button Text="Yard, Lawn &amp; Garden"
+                                BackgroundColor="White"
+                                TextColor="#3D4A42"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="garden" />
+
+                        <Button Text="Hand Tools &amp; Mechanics"
+                                BackgroundColor="White"
+                                TextColor="#3D4A42"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="hand" />
+
+                        <Button Text="Measurement &amp; Levels"
+                                BackgroundColor="White"
+                                TextColor="#3D4A42"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="measurement" />
+
+                        <Button Text="Pressure Washers &amp; Vacuums"
+                                BackgroundColor="White"
+                                TextColor="#3D4A42"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="washers" />
+
+                        <Button Text="Painting &amp; Decorating"
+                                BackgroundColor="White"
+                                TextColor="#3D4A42"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="painting" />
+
+                        <Button Text="Ladders &amp; Access"
+                                BackgroundColor="White"
+                                TextColor="#3D4A42"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="ladders" />
+
+                        <Button Text="Plumbing Tools"
+                                BackgroundColor="White"
+                                TextColor="#3D4A42"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="plumbing" />
+
+                        <Button Text="Electrical &amp; Testing"
+                                BackgroundColor="White"
+                                TextColor="#3D4A42"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="electrical" />
+
+                        <Button Text="Moving &amp; Lifting"
+                                BackgroundColor="White"
+                                TextColor="#3D4A42"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="moving" />
+
+                        <Button Text="Specialty Cleaning"
+                                BackgroundColor="White"
+                                TextColor="#3D4A42"
+                                FontSize="12"
+                                CornerRadius="18"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                Clicked="OnCategoryClicked"
+                                CommandParameter="cleaning" />
+                    </HorizontalStackLayout>
+                </ScrollView>
+
+                <!-- Available Equipment Section Header -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0"
+                           Text="Available Equipment"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#131B2E"
+                           VerticalOptions="Center" />
+
+                    <!-- Count Badge -->
+                    <Border Grid.Column="1"
+                            StrokeThickness="0"
+                            BackgroundColor="#85F8C4"
+                            Padding="10,4"
+                            StrokeShape="RoundRectangle 12">
+                        <Label x:Name="EquipmentCountLabel"
+                               Text="68 Available"
+                               FontSize="11"
+                               FontAttributes="Bold"
+                               TextColor="#006948" />
+                    </Border>
+                </Grid>
+
+                <!-- Tools List -->
+                <VerticalStackLayout x:Name="BrowseToolsList" Spacing="14">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:ToolItem">
+                            <Border StrokeThickness="0"
+                                    BackgroundColor="White"
+                                    Padding="14"
+                                    StrokeShape="RoundRectangle 16">
+                                <Border.Shadow>
+                                    <Shadow Brush="Black" Opacity="0.06" Radius="6" Offset="0,2" />
+                                </Border.Shadow>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnToolCardTapped" CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+
+                                <VerticalStackLayout Spacing="12">
+                                    <Grid ColumnDefinitions="96,*" ColumnSpacing="12">
+                                        <!-- Thumbnail -->
+                                        <Grid Grid.Column="0" WidthRequest="96" HeightRequest="96">
+                                            <Border StrokeThickness="0"
+                                                    BackgroundColor="#F2F3FF"
+                                                    StrokeShape="RoundRectangle 12">
+                                                <Image Source="{Binding DisplayImage}"
+                                                       Aspect="AspectFill"
+                                                       WidthRequest="96"
+                                                       HeightRequest="96" />
+                                            </Border>
+                                            <Border StrokeThickness="0"
+                                                    BackgroundColor="#E6FFFFFF"
+                                                    Padding="4,2"
+                                                    Margin="4"
+                                                    HorizontalOptions="Start"
+                                                    VerticalOptions="Start"
+                                                    StrokeShape="RoundRectangle 4"
+                                                    IsVisible="{Binding HasBadge}">
+                                                <Label Text="{Binding Badge}"
+                                                       FontSize="10"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#131B2E" />
+                                            </Border>
+                                        </Grid>
+
+                                        <!-- Details -->
+                                        <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <Label Grid.Column="0"
+                                                       Text="{Binding Category}"
+                                                       FontSize="11"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#3D4A42"
+                                                       TextTransform="Uppercase" />
+
+                                                <Border Grid.Column="1"
+                                                        StrokeThickness="0"
+                                                        BackgroundColor="{Binding StatusBgColor}"
+                                                        Padding="6,2"
+                                                        StrokeShape="RoundRectangle 10">
+                                                    <Label Text="{Binding StatusText}"
+                                                           FontSize="10"
+                                                           FontAttributes="Bold"
+                                                           TextColor="{Binding StatusTextColor}" />
+                                                </Border>
+                                            </Grid>
+
+                                            <Label Text="{Binding Title}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#131B2E"
+                                                   LineBreakMode="TailTruncation"
+                                                   MaxLines="1" />
+
+                                            <Label Text="{Binding Subtitle}"
+                                                   FontSize="12"
+                                                   TextColor="#6D7A72"
+                                                   LineBreakMode="TailTruncation"
+                                                   MaxLines="1" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+
+                                    <!-- Bottom Action Row -->
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Location}"
+                                               FontSize="12"
+                                               TextColor="#6D7A72"
+                                               VerticalOptions="Center" />
+
+                                        <Button Grid.Column="1"
+                                                Text="{Binding ActionButtonText}"
+                                                BackgroundColor="{Binding ActionButtonBgColor}"
+                                                TextColor="White"
+                                                FontAttributes="Bold"
+                                                FontSize="13"
+                                                CornerRadius="10"
+                                                HeightRequest="38"
+                                                Padding="16,0"
+                                                Clicked="OnBorrowClicked"
+                                                CommandParameter="{Binding .}" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <!-- Empty State -->
+                <VerticalStackLayout x:Name="EmptyStateContainer"
+                                     IsVisible="False"
+                                     Spacing="12"
+                                     Padding="20,40"
+                                     HorizontalOptions="Center">
+                    <Label Text="🛠" FontSize="44" HorizontalTextAlignment="Center" />
+                    <Label Text="No equipment matches found"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#131B2E"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="Try selecting a different category or requesting this tool from your community network."
+                           FontSize="13"
+                           TextColor="#6D7A72"
+                           HorizontalTextAlignment="Center" />
+                    <Button Text="Show All Categories"
+                            BackgroundColor="#006948"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="42"
+                            Margin="0,10,0,0"
+                            Clicked="OnResetCategoriesClicked" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
+

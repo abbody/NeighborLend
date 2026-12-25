@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NeighborLend.Views.SplashPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="*,Auto">
+        <!-- Center Logo & Branding -->
+        <VerticalStackLayout Grid.Row="0"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="16"
+                             Padding="30">
+
+            <!-- App Logo Container -->
+            <Border StrokeThickness="0"
+                    BackgroundColor="Transparent"
+                    WidthRequest="110"
+                    HeightRequest="110"
+                    HorizontalOptions="Center">
+                <Border.Shadow>
+                    <Shadow Brush="#006948"
+                            Opacity="0.2"
+                            Radius="20"
+                            Offset="0,6" />
+                </Border.Shadow>
+                
+                <Image Source="app_logo.png"
+                       WidthRequest="100"
+                       HeightRequest="100"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Border>
+
+            <!-- App Title -->
+            <Label Text="NeighborLend"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="#006948"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- Subtitle -->
+            <Label Text="Borrow &amp; share with neighbors"
+                   FontSize="15"
+                   TextColor="#3D4A42"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <!-- Bottom Action button to continue immediately -->
+        <VerticalStackLayout Grid.Row="1"
+                             Padding="24,0,24,36"
+                             Spacing="12">
+            <Button Text="Get Started"
+                    BackgroundColor="#006948"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="52"
+                    Clicked="OnGetStartedClicked" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
+

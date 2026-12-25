@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NeighborLend.Views.EditToolPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF8FF">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Top Custom Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="16,12,16,12">
+            <Border.Shadow>
+                <Shadow Brush="Black" Opacity="0.05" Radius="8" Offset="0,2" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Button Grid.Column="0"
+                        Text="←"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        BackgroundColor="Transparent"
+                        TextColor="#131B2E"
+                        WidthRequest="44"
+                        HeightRequest="44"
+                        Padding="0"
+                        Clicked="OnBackClicked" />
+
+                <Label Grid.Column="1"
+                       Text="Edit Tool"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#131B2E"
+                       VerticalOptions="Center"
+                       Margin="10,0,0,0" />
+
+                <!-- Delete Button -->
+                <Button Grid.Column="2"
+                        Text="🗑 Delete"
+                        BackgroundColor="#FFDAD6"
+                        TextColor="#BA1A1A"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="36"
+                        Padding="10,0"
+                        Clicked="OnDeleteClicked" />
+            </Grid>
+        </Border>
+
+        <!-- Main Scrollable Form -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,16,20,30" Spacing="20">
+
+                <!-- Photo Container -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="14"
+                        StrokeShape="RoundRectangle 16">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <Grid HeightRequest="190">
+                        <Border StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="#F2F3FF">
+                            <Image x:Name="EditToolImage"
+                                   Aspect="AspectFill"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Fill" />
+                        </Border>
+
+                        <Button Text="📷 Change Photo"
+                                BackgroundColor="#CCFFFFFF"
+                                TextColor="#131B2E"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                CornerRadius="14"
+                                HeightRequest="36"
+                                Padding="14,0"
+                                HorizontalOptions="End"
+                                VerticalOptions="End"
+                                Margin="12"
+                                Clicked="OnChangePhotoClicked" />
+                    </Grid>
+                </Border>
+
+                <!-- Current Availability Status -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 16">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Current Availability *" FontSize="14" FontAttributes="Bold" TextColor="#131B2E" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <Button x:Name="EditStatusAvailableBtn"
+                                    Grid.Column="0"
+                                    Text="• Available"
+                                    BackgroundColor="#6CF8BB"
+                                    TextColor="#00714D"
+                                    FontAttributes="Bold"
+                                    FontSize="13"
+                                    CornerRadius="20"
+                                    HeightRequest="44"
+                                    Clicked="OnStatusAvailableClicked" />
+
+                            <Button x:Name="EditStatusBorrowedBtn"
+                                    Grid.Column="1"
+                                    Text="• Borrowed"
+                                    BackgroundColor="#EAEDFF"
+                                    TextColor="#3D4A42"
+                                    FontAttributes="Bold"
+                                    FontSize="13"
+                                    CornerRadius="20"
+                                    HeightRequest="44"
+                                    Clicked="OnStatusBorrowedClicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Equipment Specifications Card -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 16">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="🔧 Equipment Specifications" FontSize="16" FontAttributes="Bold" TextColor="#006948" />
+
+                        <!-- Tool Name -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Tool Name &amp; Model" FontSize="13" FontAttributes="Bold" TextColor="#131B2E" />
+                            <Border Stroke="#BCCAC0"
+                                    StrokeThickness="1"
+                                    BackgroundColor="#F2F3FF"
+                                    Padding="12,0"
+                                    StrokeShape="RoundRectangle 12"
+                                    HeightRequest="48">
+                                <Entry x:Name="EditToolNameEntry"
+                                       TextColor="#131B2E"
+                                       FontSize="14"
+                                       VerticalOptions="Center" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Category -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Category" FontSize="13" FontAttributes="Bold" TextColor="#131B2E" />
+                            <Border Stroke="#BCCAC0"
+                                    StrokeThickness="1"
+                                    BackgroundColor="#F2F3FF"
+                                    Padding="12,0"
+                                    StrokeShape="RoundRectangle 12"
+                                    HeightRequest="48">
+                                <Picker x:Name="EditCategoryPicker"
+                                        TextColor="#131B2E"
+                                        FontSize="14"
+                                        VerticalOptions="Center">
+                                    <Picker.ItemsSource>
+                                        <x:Array Type="{x:Type x:String}">
+                                            <x:String>Power Tools &amp; Drilling</x:String>
+                                            <x:String>Woodworking &amp; Saws</x:String>
+                                            <x:String>Yard, Lawn &amp; Garden</x:String>
+                                            <x:String>Hand Tools &amp; Mechanics</x:String>
+                                            <x:String>Measurement &amp; Levels</x:String>
+                                            <x:String>Pressure Washers &amp; Vacuums</x:String>
+                                            <x:String>Painting &amp; Decorating</x:String>
+                                            <x:String>Ladders &amp; Access</x:String>
+                                            <x:String>Plumbing Tools</x:String>
+                                            <x:String>Electrical &amp; Testing</x:String>
+                                            <x:String>Moving &amp; Lifting</x:String>
+                                            <x:String>Specialty Cleaning</x:String>
+                                        </x:Array>
+                                    </Picker.ItemsSource>
+                                </Picker>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Description -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Description" FontSize="13" FontAttributes="Bold" TextColor="#131B2E" />
+                            <Border Stroke="#BCCAC0"
+                                    StrokeThickness="1"
+                                    BackgroundColor="#F2F3FF"
+                                    Padding="12,8"
+                                    StrokeShape="RoundRectangle 12"
+                                    HeightRequest="120">
+                                <Editor x:Name="EditDescriptionEditor"
+                                        TextColor="#131B2E"
+                                        FontSize="14" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Save Changes Action -->
+                <Button Text="💾 Save Changes"
+                        BackgroundColor="#006948"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        CornerRadius="12"
+                        HeightRequest="52"
+                        Margin="0,8,0,0"
+                        Clicked="OnSaveChangesClicked" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
+
